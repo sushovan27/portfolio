@@ -156,7 +156,7 @@ export function Contact() {
       <footer className="border-t border-paper/15">
         <div className="shell flex flex-col gap-3 py-8 text-[12.5px] text-paper/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Sushovan Halder</p>
-          <p>Set in Instrument Serif and Geist. Built with Next.js.</p>
+          <p>Set in Satoshi, Inter and Geist Mono. Built with Next.js.</p>
           <a href="#top" className="link self-start text-paper/70 sm:self-auto">
             Back to top
           </a>
