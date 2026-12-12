@@ -41,15 +41,36 @@ Each featured project keeps its own colour so the case studies feel like the pro
 ## Layout
 
 - `shell` container, max 1240px, 12-column grids.
-- Sections open with a full-width ink rule and a serif title (`SectionHeading`).
-- Order: hero, selected work (Nectara, SentiDose), three smaller cards, full project index with filters,
+- Sections open with a full-width ink rule and a Satoshi title (`SectionHeading`).
+- Order: hero, selected work (featured projects), three smaller cards, full project index with filters,
   "Right now" questions and toolkit, about and education, contact with form, footer.
+
+## Navbar (`site-header.tsx`)
+
+- Fixed, with a 64px spacer so content never jumps. At the top it is a full-width transparent bar; once scrolled it
+  morphs into a centred floating pill (max 880px, paper/85 with backdrop blur for legibility over content).
+- Links: Work, Index, Now, About, plus Contact as the ink pill button. A soft ink/7% marker slides under the
+  section currently crossing 40% of the viewport; that link gets `aria-current="location"`.
+- Phones: a "Menu" button opens a sheet with large Satoshi links and local time; Escape or a link closes it.
+
+## Hero constellation (`hero-constellation.tsx`)
+
+- The one 3D moment on the site: a Three.js geodesic cage holding one node per project in `projects.json`,
+  linked to its three nearest neighbours. Node colour = leading area (hackathon honey, security accent,
+  systems spruce, web ink, writing muted); featured projects are larger and ringed.
+- Interaction: leans toward the mouse, drag to spin with inertia, hover shows name and kind, click jumps to the
+  featured case study or the Index. Scroll parallax: it drifts at 0.32x page speed and the camera pulls back.
+- Sits behind the headline (the `h1` is `pointer-events-none` so the canvas receives drags). Far nodes fade into
+  the paper colour through fog, so the lines never compete with the type.
+- Three.js loads lazily once the hero is visible and rendering pauses off screen. Without WebGL the hero is the
+  plain typographic layout. The canvas is `aria-hidden`: every project is also reachable from the Index.
 
 ## Motion
 
-- Hero lines rise in on load; sections fade up once with IntersectionObserver (`Reveal`).
+- Hero lines rise in on load; the constellation unfolds from a tight cluster; sections fade up once (`Reveal`).
+- Navbar morphs and its marker slides with an expo-out curve (`cubic-bezier(0.16, 1, 0.3, 1)`).
 - Link underlines draw from the left; arrows nudge on hover.
-- Everything is disabled under `prefers-reduced-motion`.
+- Under `prefers-reduced-motion`: no animation, no idle spin, no tilt or parallax. Drag and hover still work.
 
 ## Content
 

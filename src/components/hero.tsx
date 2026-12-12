@@ -1,17 +1,24 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import profile from "@/content/profile.json";
 import { featuredProjects } from "@/lib/projects";
+import { HeroConstellation } from "./hero-constellation";
 
 export function Hero() {
   const latest = featuredProjects[0];
 
   return (
-    <section id="top" className="shell pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pt-24">
-      <p className="eyebrow hero-line" style={{ ["--d" as string]: "0ms" }}>
+    <section id="top" className="shell relative overflow-clip pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pt-24">
+      {/* Interactive 3D map of every project; sits behind the headline. */}
+      <div className="absolute right-5 top-24 sm:right-8 lg:right-10 aspect-square w-[82vw] opacity-60 sm:top-10 sm:w-[min(62vw,600px)] sm:opacity-100 lg:top-6 lg:w-[min(48vw,640px)]">
+        <HeroConstellation />
+      </div>
+
+      <p className="eyebrow hero-line relative" style={{ ["--d" as string]: "0ms" }}>
         {profile.education.degree.replace("B.Tech, ", "B.Tech ")} · {profile.education.institutionShort} · {profile.education.location}
       </p>
 
-      <h1 className="mt-8 font-display font-bold text-[clamp(3.1rem,10.4vw,9.75rem)] leading-[0.9] tracking-tightest">
+      {/* pointer-events-none lets drags and node picks reach the 3D layer behind the words */}
+      <h1 className="pointer-events-none relative mt-8 font-display font-bold text-[clamp(3.1rem,10.4vw,9.75rem)] leading-[0.9] tracking-tightest">
         <span className="hero-line" style={{ ["--d" as string]: "80ms" }}>I build,</span>{" "}
         <span className="hero-line" style={{ ["--d" as string]: "160ms" }}>
           <em className="text-ink-2">break down</em> and
@@ -22,7 +29,7 @@ export function Hero() {
         </span>
       </h1>
 
-      <div className="mt-14 grid gap-10 border-t border-rule pt-8 md:grid-cols-12 md:gap-8">
+      <div className="relative mt-14 grid gap-10 border-t border-rule bg-paper pt-8 md:grid-cols-12 md:gap-8">
         <p className="max-w-[34ch] text-[17px] leading-relaxed text-ink-2 md:col-span-5" data-reveal>
           I&apos;m Sushovan, a first-year Computer Science student at {profile.education.institutionShort}. I learn by
           shipping things: hackathon platforms, small web products, Linux tools and security experiments.

@@ -68,6 +68,67 @@
   display: block;
 }
 
+/* Navbar: the bar morphs into a pill on scroll, the marker slides between links. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-bar {
+    transition-property: max-width, height, margin, padding, border-radius, background-color, border-color, box-shadow;
+    transition-duration: 0.55s;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-marker {
+    transition:
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.3s ease-out;
+  }
+  .nav-sheet {
+    animation: sheet-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .nav-sheet li {
+    animation: sheet-item 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 40ms + 60ms);
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      clip-path: inset(0 0 40% 0 round 28px);
+    }
+  }
+  @keyframes sheet-item {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+/* Hero constellation: hint only once WebGL is running; label follows the hovered node. */
+.constellation:not([data-ready]) .constellation-hint {
+  display: none !important;
+}
+.constellation-label {
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.2s ease-out;
+}
+.constellation-label[data-show="true"] {
+  opacity: 1;
+}
+.constellation-canvas {
+  touch-action: pan-y;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .constellation-canvas {
+    animation: constellation-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes constellation-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
 /* Scroll reveal, only when the visitor hasn't asked for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
