@@ -29,7 +29,8 @@ export function ProjectIndex() {
     <section aria-labelledby="index" className="shell pb-24 sm:pb-32">
       <SectionHeading id="index" title="Index" note={`${projects.length} projects`} />
 
-      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects" data-reveal>
+      <div className="panel mt-8">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects" data-reveal>
         {filters.map((f) => {
           const count = f.id === "all" ? projects.length : projects.filter((p) => p.areas.includes(f.id as Area)).length;
           const active = filter === f.id;
@@ -121,6 +122,7 @@ export function ProjectIndex() {
           );
         })}
       </ul>
+      </div>
     </section>
   );
 }

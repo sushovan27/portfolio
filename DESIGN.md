@@ -1,28 +1,32 @@
-# Design system — editorial, typography-led
+# Design system: dark, lit 3D world
 
-Replaced the earlier "kinetic cyber-editorial" system in December 2026.
+The page is a scroll-driven flight through a dark 3D world. All words stay real HTML on panels floating above one
+fixed WebGL scene, so reading, keyboard use, screen readers and search behave like a normal page.
 
 ## Intent
 
-A personal portfolio that reads like a well-set notebook, not a template. The work carries the page:
-typography, spacing and real screenshots do the heavy lifting. No fake terminals, telemetry panels,
-skill bars, glow effects or invented "online" indicators.
+- Mode: Experience. The work leads; chrome recedes.
+- One room per section. Scrolling flies the camera from room to room; each room says something about its section
+  instead of decorating it.
+- Verifiable claims only (see `PRODUCT.md`). The world is an exhibit of the work, not a claim about it.
 
-## Tokens (tailwind.config.js)
+## Tokens (`globals.css` `:root`, used through `tailwind.config.js`)
+
+Colours are RGB channels in CSS variables, so Tailwind opacity modifiers work (`bg-paper/80`). "paper" is the ground,
+"ink" the figure; the names are kept from the old light theme so components didn't need renaming.
 
 | Token | Value | Use |
 |---|---|---|
-| `paper` | `#F5F4EF` | page background |
-| `paper-2` | `#ECEAE3` | quiet bands, hover fills |
-| `ink` | `#141414` | text, dark panels |
-| `ink-2` | `#3A3936` | body copy |
-| `muted` | `#6F6D66` | labels, meta |
-| `rule` | `#D9D6CD` | hairlines |
-| `accent` | `#D9461E` | the one site accent: name dot, primary hover |
-| `honey` | `#C9822B` | Nectara's own colour, only inside its case study |
-| `spruce` | `#1F5F5B` | SentiDose's own colour, only inside its case study |
+| paper | `#0B0B0A` | ground, scene clear colour and fog |
+| paper-2 | `#161614` | raised panels (dark case study) |
+| ink | `#F3F1EA` | headings, primary text, primary buttons |
+| ink-2 | `#C9C6BC` | body copy |
+| muted | `#8F8C82` | labels and meta (6.3:1 on ground) |
+| rule | `#2E2D29` | hairlines, panel borders |
+| accent | `#FF6A3D` | the one site accent: full stops, focus, the contact signal |
+| honey / spruce | `#E3A04A` / `#4FB3A8` | project colours (Nectara, SentiDose) and scene lights |
 
-Each featured project keeps its own colour so the case studies feel like the products they describe.
+The scene module (`src/components/world/scene.ts`) repeats these values as hex constants; change both together.
 
 ## Type
 
@@ -38,45 +42,56 @@ Each featured project keeps its own colour so the case studies feel like the pro
 - Satoshi loads from Fontshare's API (`api.fontshare.com` stylesheet, `cdn.fontshare.com` files), linked in `src/app/layout.tsx` and allowed in the CSP in `next.config.js`. Don't commit Satoshi font files: the ITF Free Font License forbids distributing them through a public repository.
 - Inter and Geist Mono come through `next/font/google`, which self-hosts them at build time.
 
+## The world (`src/components/world/`)
+
+- `world.tsx` mounts a fixed, `aria-hidden`, pointer-transparent layer behind `main`, and loads `scene.ts` (and
+  Three.js, about 186 KB gzipped) when the browser is idle after first paint. Without WebGL it keeps the
+  `.world-fallback` glow, and the page is the same dark design.
+- `.world-scrim` darkens the reading side (left on wide screens, everywhere on phones) so text never fights the scene.
+- Rooms in page order, spaced 28 units apart along -z, placed to the right of the reading column on wide screens:
+
+| Section | Room |
+|---|---|
+| Hero (`#top`) | Constellation: one lit node per project, coloured by area, rings on featured ones. Hover shows a label; click goes to the case study or the index. |
+| Selected work | Floating frames showing the featured projects' screenshots, or a quote panel when a project has none. |
+| Index | A ring of 13 tablets, one per project, edged in area colour. |
+| Right now | A field of polyhedra; the four large coloured ones are the four open questions. |
+| About | A stack of plates turning against each other, from the screen people touch down to the system underneath. |
+| Contact | A pulsing accent signal sending out rings. |
+
+- Camera: holds in each room, then flies in an arc during the last stretch before the next section. Section anchors
+  are re-measured whenever the page height changes. A mouse leans the camera slightly.
+- Area colours: hackathon honey, security accent, systems spruce, web ink-2, writing muted.
+- Cost: pixel ratio capped at 2 (1.5 on phones), fewer dust particles on phones, no shadows, no post-processing.
+
 ## Layout
 
-- `shell` container, max 1240px, 12-column grids.
-- Sections open with a full-width ink rule and a Satoshi title (`SectionHeading`).
-- Order: hero, selected work (featured projects), three smaller cards, full project index with filters,
-  "Right now" questions and toolkit, about and education, contact with form, footer.
+- `shell` container, max 1240px, 12-column grids. Sections open with a hairline and a Satoshi title (`SectionHeading`).
+- Content sits on `.panel`: 28px radius, rule border, paper/80 with a strong backdrop blur. The blur is functional:
+  it is the scrim that keeps body text readable over a moving scene. Case studies use their own tinted panels.
+- Hero fills the first screen and sits at the bottom of it, leaving the constellation room to breathe.
+- Order: hero, selected work, three smaller cards, project index with filters, "Right now", about, contact, footer.
 
 ## Navbar (`site-header.tsx`)
 
 - Fixed, with a 64px spacer so content never jumps. At the top it is a full-width transparent bar; once scrolled it
-  morphs into a centred floating pill (max 880px, paper/85 with backdrop blur for legibility over content).
-- Links: Work, Index, Now, About, plus Contact as the ink pill button. A soft ink/7% marker slides under the
-  section currently crossing 40% of the viewport; that link gets `aria-current="location"`.
+  morphs into a centred floating pill (max 880px, paper/85 with backdrop blur).
+- Links: Work, Index, Now, About, plus Contact as the ink pill button. A soft marker slides under the section
+  currently crossing 40% of the viewport; that link gets `aria-current="location"`.
 - Phones: a "Menu" button opens a sheet with large Satoshi links and local time; Escape or a link closes it.
-
-## Hero constellation (`hero-constellation.tsx`)
-
-- The one 3D moment on the site: a Three.js geodesic cage holding one node per project in `projects.json`,
-  linked to its three nearest neighbours. Node colour = leading area (hackathon honey, security accent,
-  systems spruce, web ink, writing muted); featured projects are larger and ringed.
-- Interaction: leans toward the mouse, drag to spin with inertia, hover shows name and kind, click jumps to the
-  featured case study or the Index. Scroll parallax: it drifts at 0.32x page speed and the camera pulls back.
-- Sits behind the headline (the `h1` is `pointer-events-none` so the canvas receives drags). Far nodes fade into
-  the paper colour through fog, so the lines never compete with the type.
-- Three.js loads lazily once the hero is visible and rendering pauses off screen. Without WebGL the hero is the
-  plain typographic layout. The canvas is `aria-hidden`: every project is also reachable from the Index.
 
 ## Motion
 
-- Hero lines rise in on load; the constellation unfolds from a tight cluster; sections fade up once (`Reveal`).
+- Hero lines rise in on load, the world fades in, and sections fade up once (`Reveal`).
 - Navbar morphs and its marker slides with an expo-out curve (`cubic-bezier(0.16, 1, 0.3, 1)`).
-- Link underlines draw from the left; arrows nudge on hover.
-- Under `prefers-reduced-motion`: no animation, no idle spin, no tilt or parallax. Drag and hover still work.
+- Under `prefers-reduced-motion`: no idle motion and no lean; the camera cuts between rooms instead of flying.
 
 ## Content
 
 All project and profile content lives in `src/content/*.json`. Only verified facts; see `CONTENT_GUIDE.md`.
 
 Featured work is chosen in `projects.json`, not in components:
-- A project with a `feature` block becomes a case study under "Selected work", in file order. The first one also fills the hero's "Latest" line (`feature.latest`).
-- `feature.layout` is `dark` (ink panel, optional screenshots in `images`) or `light` (tinted panel, optional `quote` and numbered `details`). `color` and `colorSoft` are that project's own colours.
+- A project with a `feature` block becomes a case study under "Selected work", in file order, and gets a frame in the work room. The first one also fills the hero's "Latest" line (`feature.latest`).
+- `feature.layout` is `dark` (raised panel, optional screenshots in `images`) or `light` (tinted panel, optional `quote` and numbered `details`).
+- `color` and `colorSoft` are that project's own colours. On this dark ground, `color` must be bright enough to read as text, and `colorSoft` is the dark tint behind a `light` layout.
 - `"card": true` puts a project in the row of three smaller cards.

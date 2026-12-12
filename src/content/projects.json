@@ -12,7 +12,7 @@
     "recognition": "Finalist, 5th place at the Orbix 48-Hour Global Open Innovation Hackathon, Nov 2026",
     "feature": {
       "layout": "dark",
-      "color": "#C9822B",
+      "color": "#E3A04A",
       "colorSoft": "#F0C68A",
       "badge": "Finalist · 5th place",
       "latest": "placed 5th as a finalist at the Orbix 48-Hour Global Open Innovation Hackathon.",
@@ -41,8 +41,8 @@
     "recognition": "Built for the PromptWars x Catalyst hackathon",
     "feature": {
       "layout": "light",
-      "color": "#1F5F5B",
-      "colorSoft": "#EEF1EC",
+      "color": "#4FB3A8",
+      "colorSoft": "#0F1F1D",
       "badge": "PromptWars x Catalyst",
       "note": "Elder screens use Atkinson Hyperlegible and 56px touch targets, and every status pairs a colour with an icon and a word, so colour is never the only signal.",
       "quote": "Nothing changes until the elder approves it.",

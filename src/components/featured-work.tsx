@@ -47,13 +47,13 @@ function DarkFeature({ p, first }: { p: Featured; first: boolean }) {
       id={p.slug}
       aria-label={p.name}
       style={colorVars(f)}
-      className={`relative overflow-hidden rounded-[28px] bg-ink text-paper ${first ? "mt-10" : "mt-6"}`}
+      className={`relative overflow-hidden rounded-[28px] border border-rule bg-paper-2/85 backdrop-blur-xl ${first ? "mt-10" : "mt-6"}`}
       data-reveal
     >
       <div className="grid lg:grid-cols-12">
         <div className={`relative z-10 flex flex-col p-7 sm:p-10 lg:p-12 ${main ? "lg:col-span-5" : "lg:col-span-12"}`}>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="eyebrow text-paper/55">{p.kind}</span>
+            <span className="eyebrow text-ink/55">{p.kind}</span>
             <Badge text={f.badge} dark />
           </div>
 
@@ -61,32 +61,32 @@ function DarkFeature({ p, first }: { p: Featured; first: boolean }) {
             {p.name}
             <span className="text-[var(--feat)]">.</span>
           </h3>
-          {p.tagline ? <p className="mt-3 font-display font-medium text-[22px] italic leading-snug text-paper/75">{p.tagline}</p> : null}
+          {p.tagline ? <p className="mt-3 font-display font-medium text-[22px] italic leading-snug text-ink/75">{p.tagline}</p> : null}
 
-          <p className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-paper/75">{p.summary}</p>
+          <p className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-ink/75">{p.summary}</p>
 
           {f.details?.length ? (
-            <dl className="mt-8 space-y-4 border-t border-paper/15 pt-6">
+            <dl className="mt-8 space-y-4 border-t border-rule pt-6">
               {f.details.map((d) => (
                 <div key={d.label} className="grid grid-cols-[5.5rem_1fr] gap-3 text-[14px] leading-relaxed">
                   <dt className="pt-[3px] font-mono text-[11px] tracking-[0.12em] text-[var(--feat)]">{d.label}</dt>
-                  <dd className="text-paper/80">{d.text}</dd>
+                  <dd className="text-ink/80">{d.text}</dd>
                 </div>
               ))}
             </dl>
           ) : null}
 
           {f.note ? (
-            <p className="mt-8 border-l-2 border-[var(--feat)] pl-4 text-[14px] leading-relaxed text-paper/70">{f.note}</p>
+            <p className="mt-8 rounded-2xl bg-[color-mix(in_srgb,var(--feat)_9%,transparent)] p-4 text-[14px] leading-relaxed text-ink/75">{f.note}</p>
           ) : null}
 
-          {p.recognition ? <p className="mt-8 text-[13px] text-paper/55">{p.recognition}.</p> : null}
+          {p.recognition ? <p className="mt-8 text-[13px] text-ink/55">{p.recognition}.</p> : null}
 
           <div className="mt-6">
-            <ProjectLinks project={p} tone="dark" />
+            <ProjectLinks project={p} />
           </div>
 
-          <p className="mt-8 font-mono text-[11px] leading-relaxed text-paper/45">{p.stack.join("  /  ")}</p>
+          <p className="mt-8 font-mono text-[11px] leading-relaxed text-ink/45">{p.stack.join("  /  ")}</p>
         </div>
 
         {main ? (
@@ -103,7 +103,7 @@ function DarkFeature({ p, first }: { p: Featured; first: boolean }) {
                 width={main.width}
                 height={main.height}
                 sizes="(min-width: 1024px) 60vw, 100vw"
-                className="rounded-xl border border-paper/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]"
+                className="rounded-xl border border-rule shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]"
               />
             </figure>
             {inset ? (
@@ -134,7 +134,7 @@ function LightFeature({ p, first }: { p: Featured; first: boolean }) {
       id={p.slug}
       aria-label={p.name}
       style={colorVars(f)}
-      className={`grid gap-10 rounded-[28px] border border-rule bg-[var(--feat-soft)] p-7 sm:p-10 lg:grid-cols-12 lg:p-12 ${first ? "mt-10" : "mt-6"}`}
+      className={`grid gap-10 rounded-[28px] border border-rule bg-[color-mix(in_srgb,var(--feat-soft)_88%,transparent)] p-7 backdrop-blur-xl sm:p-10 lg:grid-cols-12 lg:p-12 ${first ? "mt-10" : "mt-6"}`}
       data-reveal
     >
       <div className="lg:col-span-6">

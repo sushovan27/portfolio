@@ -4,15 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#F5F4EF",
-        "paper-2": "#ECEAE3",
-        ink: "#141414",
-        "ink-2": "#3A3936",
-        muted: "#6F6D66",
-        rule: "#D9D6CD",
-        accent: "#D9461E",
-        honey: "#C9822B",
-        spruce: "#1F5F5B",
+        // Values live in globals.css (:root). "paper" is the ground, "ink" the figure.
+        paper: "rgb(var(--c-paper) / <alpha-value>)",
+        "paper-2": "rgb(var(--c-paper-2) / <alpha-value>)",
+        ink: "rgb(var(--c-ink) / <alpha-value>)",
+        "ink-2": "rgb(var(--c-ink-2) / <alpha-value>)",
+        muted: "rgb(var(--c-muted) / <alpha-value>)",
+        rule: "rgb(var(--c-rule) / <alpha-value>)",
+        accent: "rgb(var(--c-accent) / <alpha-value>)",
+        honey: "rgb(var(--c-honey) / <alpha-value>)",
+        spruce: "rgb(var(--c-spruce) / <alpha-value>)",
       },
       fontFamily: {
         display: ["Satoshi", "system-ui", "sans-serif"],

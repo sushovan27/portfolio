@@ -33,7 +33,7 @@ export function Now() {
   const groups = skills as SkillGroup[];
 
   return (
-    <section aria-labelledby="now" className="bg-paper-2/70 py-24 sm:py-32">
+    <section aria-labelledby="now" className="py-24 sm:py-32">
       <div className="shell">
         <SectionHeading id="now" title="Right now" note="Questions I keep coming back to" />
 
@@ -48,7 +48,7 @@ export function Now() {
           ))}
         </ol>
 
-        <div className="mt-20 grid gap-10 md:grid-cols-12">
+        <div className="panel mt-10 grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4" data-reveal>
             <h3 className="font-display font-medium text-[34px] leading-none tracking-tight">Toolkit</h3>
             <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-ink-2">

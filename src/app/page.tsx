@@ -7,12 +7,14 @@ import { Now } from "@/components/now";
 import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Reveal } from "@/components/reveal";
+import { World } from "@/components/world/world";
 
 export default function HomePage() {
   return (
     <>
+      <World />
       <SiteHeader />
-      <main id="main">
+      <main id="main" className="relative z-10">
         <Hero />
         <FeaturedWork />
         <MoreWork />

@@ -9,7 +9,7 @@ export function About() {
     <section aria-labelledby="about" className="shell py-24 sm:py-32">
       <SectionHeading id="about" title="About" />
 
-      <div className="mt-12 grid gap-12 md:grid-cols-12">
+      <div className="panel mt-10 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-7" data-reveal>
           <p className="font-display font-medium text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] tracking-tight">
             Curious about what makes things work, from the screen people touch down to the system underneath it.

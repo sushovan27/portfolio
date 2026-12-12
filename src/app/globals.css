@@ -3,8 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+  /* Dark world palette, as RGB channels so Tailwind opacity modifiers work (bg-paper/80). */
   :root {
-    color-scheme: light;
+    color-scheme: dark;
+    --c-paper: 11 11 10; /* ground #0B0B0A */
+    --c-paper-2: 22 22 20; /* raised panels */
+    --c-ink: 243 241 234; /* figure: headings and primary text */
+    --c-ink-2: 201 198 188; /* body copy */
+    --c-muted: 143 140 130; /* labels, meta: 6.3:1 on ground */
+    --c-rule: 46 45 41; /* hairlines */
+    --c-accent: 255 106 61; /* the one site accent */
+    --c-honey: 227 160 74;
+    --c-spruce: 79 179 168;
   }
 
   html {
@@ -22,7 +32,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid theme("colors.accent");
+    outline: 2px solid rgb(var(--c-accent));
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -60,6 +70,47 @@
 
   .chip {
     @apply inline-flex items-center rounded-full border border-rule px-2.5 py-[3px] font-mono text-[11px] text-ink-2;
+  }
+
+  /* Content panel floating in the 3D world: the blur is the scrim that keeps body text readable over motion. */
+  .panel {
+    @apply rounded-[28px] border border-rule bg-paper/80 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:p-10;
+  }
+}
+
+/* The 3D world sits behind everything; the scrim darkens the reading side so text never fights the scene. */
+.world-scrim {
+  background:
+    linear-gradient(90deg, rgb(var(--c-paper) / 0.82) 0%, rgb(var(--c-paper) / 0.42) 48%, rgb(var(--c-paper) / 0.06) 100%),
+    linear-gradient(180deg, rgb(var(--c-paper) / 0.5) 0%, transparent 18%, transparent 82%, rgb(var(--c-paper) / 0.6) 100%);
+}
+@media (max-width: 767px) {
+  .world-scrim {
+    background: rgb(var(--c-paper) / 0.58);
+  }
+}
+/* Without WebGL the world is a quiet warm glow, not an empty void. */
+.world-fallback {
+  background:
+    radial-gradient(60% 50% at 80% 20%, rgb(var(--c-honey) / 0.12), transparent 70%),
+    radial-gradient(50% 40% at 90% 85%, rgb(var(--c-accent) / 0.08), transparent 70%);
+}
+.world-label {
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.2s ease-out;
+}
+.world-label[data-show="true"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .world-canvas {
+    animation: world-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes world-in {
+    from {
+      opacity: 0;
+    }
   }
 }
 
@@ -103,32 +154,6 @@
   }
 }
 
-/* Hero constellation: hint only once WebGL is running; label follows the hovered node. */
-.constellation:not([data-ready]) .constellation-hint {
-  display: none !important;
-}
-.constellation-label {
-  opacity: 0;
-  white-space: nowrap;
-  transition: opacity 0.2s ease-out;
-}
-.constellation-label[data-show="true"] {
-  opacity: 1;
-}
-.constellation-canvas {
-  touch-action: pan-y;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .constellation-canvas {
-    animation: constellation-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  @keyframes constellation-in {
-    from {
-      opacity: 0;
-    }
-  }
-}
-
 /* Scroll reveal, only when the visitor hasn't asked for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] {
@@ -165,4 +190,8 @@
   html {
     scroll-behavior: auto !important;
   }
+}
+
+html:not([data-world="on"]) .world-hint {
+  display: none !important;
 }

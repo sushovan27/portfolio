@@ -54,19 +54,20 @@ export function Contact() {
   }
 
   const input =
-    "w-full border-0 border-b border-paper/25 bg-transparent px-0 py-3 text-[16px] text-paper placeholder:text-paper/35 transition-colors focus:border-paper focus:outline-none focus:ring-0";
+    "w-full border-0 border-b border-rule bg-transparent px-0 py-3 text-[16px] text-ink placeholder:text-muted transition-colors focus:border-ink focus:outline-none focus:ring-0";
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-ink text-paper">
-      <div className="shell grid gap-16 py-24 sm:py-32 lg:grid-cols-12">
+    <section id="contact" aria-labelledby="contact-title" className="relative z-10">
+      <div className="shell py-24 sm:py-32">
+        <div className="panel grid gap-16 lg:grid-cols-12 lg:p-14">
         <div className="lg:col-span-7" data-reveal>
-          <p className="eyebrow text-paper/55">Contact</p>
+          <p className="eyebrow text-ink/55">Contact</p>
           <h2 id="contact-title" className="mt-6 font-display font-medium text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] tracking-tightest">
             Have something
             <br />
-            <em className="text-paper/70">worth building?</em>
+            <em className="text-ink/70">worth building?</em>
           </h2>
-          <p className="mt-8 max-w-[44ch] text-[16px] leading-relaxed text-paper/70">
+          <p className="mt-8 max-w-[44ch] text-[16px] leading-relaxed text-ink/70">
             {profile.openTo} The quickest way to reach me is email.
           </p>
 
@@ -76,12 +77,12 @@ export function Contact() {
               className="group inline-flex items-center gap-2 font-display font-medium text-[clamp(1.35rem,2.6vw,2rem)] tracking-tight"
             >
               <span className="link break-all">{profile.email}</span>
-              <ArrowUpRight className="h-5 w-5 shrink-0 text-paper/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+              <ArrowUpRight className="h-5 w-5 shrink-0 text-ink/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
             </a>
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-1.5 rounded-full border border-paper/25 px-3 py-1.5 font-display text-[12px] font-medium text-paper/80 transition-colors hover:border-paper hover:text-paper"
+              className="inline-flex items-center gap-1.5 rounded-full border border-rule px-3 py-1.5 font-display text-[12px] font-medium text-ink/80 transition-colors hover:border-ink hover:text-ink"
             >
               {copied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
               <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
@@ -97,12 +98,12 @@ export function Contact() {
           style={{ ["--reveal-delay" as string]: "100ms" }}
           aria-describedby="form-note"
         >
-          <p id="form-note" className="eyebrow text-paper/55">
+          <p id="form-note" className="eyebrow text-ink/55">
             Or leave a note here
           </p>
           {(["name", "email", "message"] as const).map((key) => (
             <div key={key}>
-              <label htmlFor={`contact-${key}`} className="block text-[13px] text-paper/60">
+              <label htmlFor={`contact-${key}`} className="block text-[13px] text-ink/60">
                 {key === "name" ? "Your name" : key === "email" ? "Your email" : "Message"}
               </label>
               {key === "message" ? (
@@ -140,24 +141,25 @@ export function Contact() {
             <button
               type="submit"
               disabled={sending}
-              className="rounded-full bg-paper px-6 py-3 font-display text-[14px] font-medium text-ink transition-colors hover:bg-accent hover:text-paper disabled:opacity-60"
+              className="rounded-full bg-ink px-6 py-3 font-display text-[14px] font-medium text-ink transition-colors hover:bg-accent disabled:opacity-60"
             >
               {sending ? "Sending…" : "Send message"}
             </button>
             {status ? (
-              <p role="status" className={`text-[13px] ${status.tone === "ok" ? "text-paper/80" : "text-[#F2A68E]"}`}>
+              <p role="status" className={`text-[13px] ${status.tone === "ok" ? "text-ink/80" : "text-[#F2A68E]"}`}>
                 {status.text}
               </p>
             ) : null}
           </div>
         </form>
+        </div>
       </div>
 
-      <footer className="border-t border-paper/15">
-        <div className="shell flex flex-col gap-3 py-8 text-[12.5px] text-paper/50 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="border-t border-rule">
+        <div className="shell flex flex-col gap-3 py-8 text-[12.5px] text-ink/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Sushovan Halder</p>
           <p>Set in Satoshi, Inter and Geist Mono. Built with Next.js.</p>
-          <a href="#top" className="link self-start text-paper/70 sm:self-auto">
+          <a href="#top" className="link self-start text-ink/70 sm:self-auto">
             Back to top
           </a>
         </div>
