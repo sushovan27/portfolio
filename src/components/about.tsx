@@ -11,7 +11,7 @@ export function About() {
 
       <div className="mt-12 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-7" data-reveal>
-          <p className="font-serif text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] tracking-tight">
+          <p className="font-display font-medium text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] tracking-tight">
             Curious about what makes things work, from the screen people touch down to the system underneath it.
           </p>
           <div className="mt-8 max-w-[58ch] space-y-5 text-[16px] leading-relaxed text-ink-2">

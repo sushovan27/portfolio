@@ -11,7 +11,7 @@ export function Hero() {
         {profile.education.degree.replace("B.Tech, ", "B.Tech ")} · {profile.education.institutionShort} · {profile.education.location}
       </p>
 
-      <h1 className="mt-8 font-serif text-[clamp(3.1rem,10.4vw,9.75rem)] font-normal leading-[0.9] tracking-tightest">
+      <h1 className="mt-8 font-display font-bold text-[clamp(3.1rem,10.4vw,9.75rem)] leading-[0.9] tracking-tightest">
         <span className="hero-line" style={{ ["--d" as string]: "80ms" }}>I build,</span>{" "}
         <span className="hero-line" style={{ ["--d" as string]: "160ms" }}>
           <em className="text-ink-2">break down</em> and
@@ -40,7 +40,7 @@ export function Hero() {
             Latest
           </span>
           <span className="mt-3 block text-[17px] leading-snug">
-            <span className="font-serif text-[22px] italic">{latest.name}</span> {latest.feature.latest ?? latest.tagline}
+            <span className="font-display font-medium text-[22px] italic">{latest.name}</span> {latest.feature.latest ?? latest.tagline}
           </span>
           <span className="mt-3 inline-flex items-center gap-1 text-[13px] text-muted transition-colors group-hover:text-ink">
             Read about it

@@ -26,10 +26,17 @@ Each featured project keeps its own colour so the case studies feel like the pro
 
 ## Type
 
-- Display: Instrument Serif (normal and italic), tight tracking, large sizes.
-- Body/UI: Geist.
-- Labels and stacks: Geist Mono, 11px, uppercase eyebrows used sparingly.
-- All loaded through `next/font`, self-hosted, no third-party font requests.
+| Element | Font | Tailwind |
+|---|---|---|
+| Hero heading | Satoshi Bold | `font-display font-bold` |
+| Section headings, project names, quotes, lead text | Satoshi Medium | `font-display font-medium` |
+| Body text | Inter Regular | `font-sans` (default) |
+| Buttons | Satoshi Medium | `font-display font-medium` |
+| Code / technical details, labels, stacks | Geist Mono | `font-mono` |
+
+- Italic emphasis ("break down", taglines) uses Satoshi Italic. Display tracking floor is `tracking-tightest` (-0.04em).
+- Satoshi loads from Fontshare's API (`api.fontshare.com` stylesheet, `cdn.fontshare.com` files), linked in `src/app/layout.tsx` and allowed in the CSP in `next.config.js`. Don't commit Satoshi font files: the ITF Free Font License forbids distributing them through a public repository.
+- Inter and Geist Mono come through `next/font/google`, which self-hosts them at build time.
 
 ## Layout
 

@@ -50,7 +50,7 @@ export function SiteHeader() {
       </a>
       <div className="shell flex h-16 items-center justify-between gap-6">
         <a href="#top" className="group flex items-baseline gap-2" aria-label="Sushovan Halder, back to top">
-          <span className="font-serif text-[22px] leading-none tracking-tight">Sushovan Halder</span>
+          <span className="font-display font-medium text-[22px] leading-none tracking-tight">Sushovan Halder</span>
           <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />
         </a>
 

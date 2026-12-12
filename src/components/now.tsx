@@ -41,7 +41,7 @@ export function Now() {
           {exploring.map((item, i) => (
             <li key={item.area} className="bg-paper p-7 sm:p-9" data-reveal style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}>
               <span className="eyebrow">{item.area}</span>
-              <p className="mt-5 font-serif text-[clamp(1.45rem,2.4vw,1.9rem)] leading-[1.15] tracking-tight">
+              <p className="mt-5 font-display font-medium text-[clamp(1.45rem,2.4vw,1.9rem)] leading-[1.15] tracking-tight">
                 {item.question}
               </p>
             </li>
@@ -50,7 +50,7 @@ export function Now() {
 
         <div className="mt-20 grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4" data-reveal>
-            <h3 className="font-serif text-[34px] leading-none tracking-tight">Toolkit</h3>
+            <h3 className="font-display font-medium text-[34px] leading-none tracking-tight">Toolkit</h3>
             <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-ink-2">
               What I actually reach for, grouped honestly by how well I know it. No percentage bars.
             </p>

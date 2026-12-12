@@ -42,7 +42,7 @@ export function ProjectIndex() {
                 setFilter(f.id);
                 setOpen(null);
               }}
-              className={`rounded-full border px-3.5 py-1.5 text-[13px] transition-colors ${
+              className={`rounded-full border px-3.5 py-1.5 font-display text-[13px] font-medium transition-colors ${
                 active ? "border-ink bg-ink text-paper" : "border-rule text-ink-2 hover:border-ink hover:text-ink"
               }`}
             >
@@ -77,7 +77,7 @@ export function ProjectIndex() {
                 <span className="font-mono text-[11px] tabular-nums text-muted md:col-span-1">
                   {String(index).padStart(2, "0")}
                 </span>
-                <span className="font-serif text-[26px] leading-none tracking-tight transition-transform duration-300 group-hover:translate-x-1 md:col-span-4 md:text-[30px]">
+                <span className="font-display font-medium text-[26px] leading-none tracking-tight transition-transform duration-300 group-hover:translate-x-1 md:col-span-4 md:text-[30px]">
                   {p.name}
                   {p.recognition?.startsWith("Finalist") ? (
                     <span className="ml-2 align-middle font-sans text-[11px] tracking-normal text-honey">Finalist</span>

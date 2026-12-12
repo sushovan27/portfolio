@@ -15,7 +15,7 @@ export default {
         spruce: "#1F5F5B",
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "serif"],
+        display: ["Satoshi", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
@@ -23,7 +23,7 @@ export default {
         page: "1240px",
       },
       letterSpacing: {
-        tightest: "-0.045em",
+        tightest: "-0.04em",
       },
     },
   },

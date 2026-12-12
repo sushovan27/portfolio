@@ -25,7 +25,7 @@ export function MoreWork() {
                     aria-hidden
                   />
                 </span>
-                <span className="mt-10 font-serif text-[34px] leading-none tracking-tight">{p.name}</span>
+                <span className="mt-10 font-display font-medium text-[34px] leading-none tracking-tight">{p.name}</span>
                 <span className="mt-4 text-[14.5px] leading-relaxed text-ink-2">{p.summary}</span>
                 <span className="mt-auto pt-8 font-mono text-[11px] text-muted">{p.stack.slice(0, 4).join("  /  ")}</span>
                 <span className="sr-only">{p.liveUrl ? "Opens the live site" : "Opens the source on GitHub"} in a new tab</span>

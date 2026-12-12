@@ -61,7 +61,7 @@ export function Contact() {
       <div className="shell grid gap-16 py-24 sm:py-32 lg:grid-cols-12">
         <div className="lg:col-span-7" data-reveal>
           <p className="eyebrow text-paper/55">Contact</p>
-          <h2 id="contact-title" className="mt-6 font-serif text-[clamp(2.8rem,7vw,6rem)] font-normal leading-[0.92] tracking-tightest">
+          <h2 id="contact-title" className="mt-6 font-display font-medium text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] tracking-tightest">
             Have something
             <br />
             <em className="text-paper/70">worth building?</em>
@@ -73,7 +73,7 @@ export function Contact() {
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${profile.email}`}
-              className="group inline-flex items-center gap-2 font-serif text-[clamp(1.35rem,2.6vw,2rem)] tracking-tight"
+              className="group inline-flex items-center gap-2 font-display font-medium text-[clamp(1.35rem,2.6vw,2rem)] tracking-tight"
             >
               <span className="link break-all">{profile.email}</span>
               <ArrowUpRight className="h-5 w-5 shrink-0 text-paper/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
@@ -81,7 +81,7 @@ export function Contact() {
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-1.5 rounded-full border border-paper/25 px-3 py-1.5 text-[12px] text-paper/80 transition-colors hover:border-paper hover:text-paper"
+              className="inline-flex items-center gap-1.5 rounded-full border border-paper/25 px-3 py-1.5 font-display text-[12px] font-medium text-paper/80 transition-colors hover:border-paper hover:text-paper"
             >
               {copied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
               <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
@@ -140,7 +140,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={sending}
-              className="rounded-full bg-paper px-6 py-3 text-[14px] text-ink transition-colors hover:bg-accent hover:text-paper disabled:opacity-60"
+              className="rounded-full bg-paper px-6 py-3 font-display text-[14px] font-medium text-ink transition-colors hover:bg-accent hover:text-paper disabled:opacity-60"
             >
               {sending ? "Sending…" : "Send message"}
             </button>

@@ -57,11 +57,11 @@ function DarkFeature({ p, first }: { p: Featured; first: boolean }) {
             <Badge text={f.badge} dark />
           </div>
 
-          <h3 className="mt-6 font-serif text-[clamp(3.25rem,7vw,5.5rem)] font-normal leading-[0.9] tracking-tightest">
+          <h3 className="mt-6 font-display font-medium text-[clamp(3.25rem,7vw,5.5rem)] leading-[0.9] tracking-tightest">
             {p.name}
             <span className="text-[var(--feat)]">.</span>
           </h3>
-          {p.tagline ? <p className="mt-3 font-serif text-[22px] italic leading-snug text-paper/75">{p.tagline}</p> : null}
+          {p.tagline ? <p className="mt-3 font-display font-medium text-[22px] italic leading-snug text-paper/75">{p.tagline}</p> : null}
 
           <p className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-paper/75">{p.summary}</p>
 
@@ -142,11 +142,11 @@ function LightFeature({ p, first }: { p: Featured; first: boolean }) {
           <span className="eyebrow">{p.kind}</span>
           <Badge text={f.badge} />
         </div>
-        <h3 className="mt-6 font-serif text-[clamp(2.75rem,5.5vw,4.25rem)] font-normal leading-[0.92] tracking-tightest">
+        <h3 className="mt-6 font-display font-medium text-[clamp(2.75rem,5.5vw,4.25rem)] leading-[0.92] tracking-tightest">
           {p.name}
           <span className="text-[var(--feat)]">.</span>
         </h3>
-        {p.tagline ? <p className="mt-3 font-serif text-[21px] italic leading-snug text-ink-2">{p.tagline}</p> : null}
+        {p.tagline ? <p className="mt-3 font-display font-medium text-[21px] italic leading-snug text-ink-2">{p.tagline}</p> : null}
         <p className="mt-6 max-w-[48ch] text-[15px] leading-relaxed text-ink-2">{p.summary}</p>
         {f.note ? <p className="mt-5 max-w-[48ch] text-[14px] leading-relaxed text-muted">{f.note}</p> : null}
         <div className="mt-8">
@@ -158,7 +158,7 @@ function LightFeature({ p, first }: { p: Featured; first: boolean }) {
       {hasAside ? (
         <div className="flex flex-col justify-between gap-10 lg:col-span-5 lg:col-start-8">
           {f.quote ? (
-            <blockquote className="font-serif text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.05] tracking-tight text-[var(--feat)]">
+            <blockquote className="font-display font-medium text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.05] tracking-tight text-[var(--feat)]">
               &ldquo;{f.quote}&rdquo;
             </blockquote>
           ) : null}
