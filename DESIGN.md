@@ -47,3 +47,8 @@ Each featured project keeps its own colour so the case studies feel like the pro
 ## Content
 
 All project and profile content lives in `src/content/*.json`. Only verified facts; see `CONTENT_GUIDE.md`.
+
+Featured work is chosen in `projects.json`, not in components:
+- A project with a `feature` block becomes a case study under "Selected work", in file order. The first one also fills the hero's "Latest" line (`feature.latest`).
+- `feature.layout` is `dark` (ink panel, optional screenshots in `images`) or `light` (tinted panel, optional `quote` and numbered `details`). `color` and `colorSoft` are that project's own colours.
+- `"card": true` puts a project in the row of three smaller cards.

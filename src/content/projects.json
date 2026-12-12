@@ -9,7 +9,24 @@
     "stack": ["Next.js 16", "React 19", "TypeScript", "Prisma", "PostgreSQL", "Tailwind CSS", "Vitest", "Playwright"],
     "repositoryUrl": "https://github.com/sushovanbuilds/Nectara",
     "liveUrl": "https://nectara-tawny.vercel.app",
-    "recognition": "Finalist, 5th place at the Orbix 48-Hour Global Open Innovation Hackathon, Nov 2026"
+    "recognition": "Finalist, 5th place at the Orbix 48-Hour Global Open Innovation Hackathon, Nov 2026",
+    "feature": {
+      "layout": "dark",
+      "color": "#C9822B",
+      "colorSoft": "#F0C68A",
+      "badge": "Finalist · 5th place",
+      "latest": "placed 5th as a finalist at the Orbix 48-Hour Global Open Innovation Hackathon.",
+      "details": [
+        { "label": "HIVEOS", "text": "A digital twin of each hive that sorts its health into stable, watch, stressed or critical, and says why." },
+        { "label": "TRACE", "text": "Every hand-off from hive to shelf is written once to an append-only log, each event carrying the hash of the one before." },
+        { "label": "VERIFY", "text": "An HMAC-signed QR code on each jar. A buyer scans it and sees origin, journey, lab status and record integrity." }
+      ],
+      "note": "One rule runs through the code and the UI: lab evidence (is the honey genuine?) and the record seal (has the record been rewritten?) are separate claims and never merged. The ledger is labelled as simulated, and nothing on the site says a hash proves purity.",
+      "images": [
+        { "src": "/work/nectara-hive.webp", "alt": "Nectara hive page: health score, reasons for the watch state, next actions and a what-if simulator.", "width": 1440, "height": 900 },
+        { "src": "/work/nectara-verify.webp", "alt": "Nectara jar verification screen showing a verified label and lab evidence status.", "width": 440, "height": 720 }
+      ]
+    }
   },
   {
     "slug": "sentidose",
@@ -21,7 +38,21 @@
     "stack": ["Express 5", "Vanilla JS", "Firestore", "Cloud Storage", "Gemini API", "Cloud Run", "Jest"],
     "repositoryUrl": "https://github.com/sushovanbuilds/SentiDose",
     "liveUrl": "https://sentidose.vercel.app",
-    "recognition": "Built for the PromptWars x Catalyst hackathon"
+    "recognition": "Built for the PromptWars x Catalyst hackathon",
+    "feature": {
+      "layout": "light",
+      "color": "#1F5F5B",
+      "colorSoft": "#EEF1EC",
+      "badge": "PromptWars x Catalyst",
+      "note": "Elder screens use Atkinson Hyperlegible and 56px touch targets, and every status pairs a colour with an icon and a word, so colour is never the only signal.",
+      "quote": "Nothing changes until the elder approves it.",
+      "detailsTitle": "If a dose is missed",
+      "details": [
+        { "label": "Dose due", "text": "Reminder to the elder" },
+        { "label": "+30 min, not logged", "text": "Primary caretaker" },
+        { "label": "2 missed in a day", "text": "The whole family" }
+      ]
+    }
   },
   {
     "slug": "stegdetector",
@@ -31,7 +62,8 @@
     "summary": "Image steganography triage. Deterministic forensics first (LSB bit-plane slicing, Shannon entropy, chi-square tests), with an optional local or cloud LLM review on top.",
     "stack": ["Python", "Flask", "OpenCV", "NumPy", "SciPy", "Ollama"],
     "repositoryUrl": "https://github.com/sushovan27/stegdetector",
-    "liveUrl": null
+    "liveUrl": null,
+    "card": true
   },
   {
     "slug": "e2ee-messaging",
@@ -41,7 +73,8 @@
     "summary": "Terminal messenger with forward secrecy: ephemeral X25519 key exchange and AES-256-GCM. The relay only ever forwards ciphertext, checked by inspecting packets on the wire.",
     "stack": ["Python", "cryptography", "X25519", "AES-256-GCM", "Sockets"],
     "repositoryUrl": "https://github.com/sushovan27/e2ee-messaging",
-    "liveUrl": null
+    "liveUrl": null,
+    "card": true
   },
   {
     "slug": "jyotirveda-gurukulam",
@@ -51,7 +84,8 @@
     "summary": "Educational platform with structured curriculum navigation, an editorial layout and interactive learning tools.",
     "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
     "repositoryUrl": "https://github.com/sushovan27/Jyotirveda-Gurukulam-Platform",
-    "liveUrl": "https://jyotirveda-gurukulam-platform.vercel.app"
+    "liveUrl": "https://jyotirveda-gurukulam-platform.vercel.app",
+    "card": true
   },
   {
     "slug": "clinic-concept",

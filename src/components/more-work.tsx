@@ -1,10 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
-import { getProject } from "@/lib/projects";
-
-const slugs = ["stegdetector", "e2ee-messaging", "jyotirveda-gurukulam"];
+import { cardProjects } from "@/lib/projects";
 
 export function MoreWork() {
-  const items = slugs.map(getProject);
+  const items = cardProjects;
+  if (items.length === 0) return null;
 
   return (
     <section aria-label="More projects" className="shell pb-24 sm:pb-32">

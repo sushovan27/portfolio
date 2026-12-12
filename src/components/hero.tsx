@@ -1,9 +1,9 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import profile from "@/content/profile.json";
-import { getProject } from "@/lib/projects";
+import { featuredProjects } from "@/lib/projects";
 
 export function Hero() {
-  const nectara = getProject("nectara");
+  const latest = featuredProjects[0];
 
   return (
     <section id="top" className="shell pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pt-24">
@@ -12,11 +12,11 @@ export function Hero() {
       </p>
 
       <h1 className="mt-8 font-serif text-[clamp(3.1rem,10.4vw,9.75rem)] font-normal leading-[0.9] tracking-tightest">
-        <span className="hero-line" style={{ ["--d" as string]: "80ms" }}>I build,</span>
+        <span className="hero-line" style={{ ["--d" as string]: "80ms" }}>I build,</span>{" "}
         <span className="hero-line" style={{ ["--d" as string]: "160ms" }}>
           <em className="text-ink-2">break down</em> and
-        </span>
-        <span className="hero-line" style={{ ["--d" as string]: "240ms" }}>improve ideas</span>
+        </span>{" "}
+        <span className="hero-line" style={{ ["--d" as string]: "240ms" }}>improve ideas</span>{" "}
         <span className="hero-line" style={{ ["--d" as string]: "320ms" }}>
           through code<span className="text-accent">.</span>
         </span>
@@ -28,25 +28,26 @@ export function Hero() {
           shipping things: hackathon platforms, small web products, Linux tools and security experiments.
         </p>
 
+        {latest ? (
         <a
-          href="#nectara"
+          href={`#${latest.slug}`}
           data-reveal
           style={{ ["--reveal-delay" as string]: "80ms" }}
           className="group block md:col-span-4 md:col-start-7"
         >
           <span className="eyebrow flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-honey" />
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: latest.feature.color }} />
             Latest
           </span>
           <span className="mt-3 block text-[17px] leading-snug">
-            <span className="font-serif text-[22px] italic">{nectara.name}</span> placed 5th as a finalist at the Orbix
-            48-Hour Global Open Innovation Hackathon.
+            <span className="font-serif text-[22px] italic">{latest.name}</span> {latest.feature.latest ?? latest.tagline}
           </span>
           <span className="mt-3 inline-flex items-center gap-1 text-[13px] text-muted transition-colors group-hover:text-ink">
             Read about it
             <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
           </span>
         </a>
+        ) : null}
 
         <div
           className="flex flex-col gap-3 text-[14px] md:col-span-2 md:col-start-11 md:items-end md:text-right"

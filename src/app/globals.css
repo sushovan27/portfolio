@@ -63,6 +63,11 @@
   }
 }
 
+/* Hero lines break the same way with or without motion; only the rise animation is conditional. */
+.hero-line {
+  display: block;
+}
+
 /* Scroll reveal, only when the visitor hasn't asked for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
@@ -79,7 +84,6 @@
   }
 
   .hero-line {
-    display: block;
     animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--d, 0ms);
   }

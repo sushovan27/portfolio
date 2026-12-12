@@ -11,7 +11,7 @@ export function ProjectLinks({ project, tone = "light", size = "md" }: Props) {
   const primary =
     size === "md"
       ? tone === "dark"
-        ? "bg-paper text-ink hover:bg-honey"
+        ? "bg-paper text-ink hover:bg-[var(--feat,#C9822B)]"
         : "bg-ink text-paper hover:bg-accent"
       : "";
   const secondary =
