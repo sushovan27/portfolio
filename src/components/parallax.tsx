@@ -30,26 +30,48 @@ export function Parallax() {
         }))
       : [];
     const floats = fine ? Array.from(document.querySelectorAll<HTMLElement>("[data-float]")) : [];
-    const scrollers = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"), (el) => ({ el, y: NaN }));
     const cleanups: (() => void)[] = [];
+    const scrollers = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"), (el) => ({ el, y: NaN, top: 0, h: 0 }));
+    // Resting positions are measured once (and on resize), never per frame: a per-frame getBoundingClientRect
+    // forces the browser to recalculate styles another rAF callback just wrote.
+    const measure = () => {
+      for (const s of scrollers) {
+        const r = s.el.getBoundingClientRect();
+        s.top = r.top + window.scrollY - (Number.isNaN(s.y) ? 0 : s.y);
+        s.h = r.height;
+      }
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    cleanups.push(() => ro.disconnect());
 
     for (const t of tilts) {
-      const move = (e: PointerEvent) => {
+      // The card is measured once on entry, in page coordinates: measuring on every pointermove forced a
+      // style and layout pass per mouse event, which is what made laptops stutter.
+      let box = { x: 0, y: 0, w: 1, h: 1 };
+      const enter = (e: PointerEvent) => {
         if (e.pointerType !== "mouse") return;
         const r = t.el.getBoundingClientRect();
-        t.tx = (e.clientX - r.left) / r.width;
-        t.ty = (e.clientY - r.top) / r.height;
-        t.on = true;
+        box = { x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height };
         t.el.dataset.tilting = "true";
+      };
+      const move = (e: PointerEvent) => {
+        if (e.pointerType !== "mouse") return;
+        t.tx = Math.min(1, Math.max(0, (e.pageX - box.x) / box.w));
+        t.ty = Math.min(1, Math.max(0, (e.pageY - box.y) / box.h));
+        t.on = true;
       };
       const leave = () => {
         t.tx = t.ty = 0.5;
         t.on = false;
         delete t.el.dataset.tilting;
       };
+      t.el.addEventListener("pointerenter", enter);
       t.el.addEventListener("pointermove", move);
       t.el.addEventListener("pointerleave", leave);
       cleanups.push(() => {
+        t.el.removeEventListener("pointerenter", enter);
         t.el.removeEventListener("pointermove", move);
         t.el.removeEventListener("pointerleave", leave);
         t.el.style.transform = "";
@@ -69,19 +91,29 @@ export function Parallax() {
     };
     if (floats.length) window.addEventListener("pointermove", onPointer, { passive: true });
 
+    // Only write a style when its value changes, so settled elements cost nothing per frame.
+    // Compared with the last value written, not el.style, which the browser normalises ("0 1px" reads back as "0px 1px").
+    const written = new WeakMap<HTMLElement, Record<string, string>>();
+    const set = (el: HTMLElement, prop: "translate" | "transform", value: string) => {
+      const last = written.get(el) ?? {};
+      if (last[prop] === value) return;
+      written.set(el, { ...last, [prop]: value });
+      el.style[prop] = value;
+    };
+
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       const ease = (rate: number) => 1 - Math.exp(-dt * rate);
 
+      const vh = window.innerHeight;
+
       const kf = ease(3.5);
       px += (tx - px) * kf;
       py += (ty - py) * kf;
-      for (const el of floats) {
-        const d = Number(el.dataset.float) || 0;
-        el.style.translate = `${(px * d).toFixed(2)}px ${(py * d * 0.6).toFixed(2)}px`;
-      }
+      // The floating lines live in the hero, so stop touching them once it has scrolled away.
+      if (window.scrollY < vh) for (const el of floats) set(el, "translate", `${(px * (Number(el.dataset.float) || 0)).toFixed(1)}px ${(py * (Number(el.dataset.float) || 0) * 0.6).toFixed(1)}px`);
 
       // Tilt follows the pointer quickly but never snaps, and settles back slowly on leave.
       for (const t of tilts) {
@@ -91,24 +123,22 @@ export function Parallax() {
         const rx = (0.5 - t.y) * t.max;
         const ry = (t.x - 0.5) * t.max;
         if (Math.abs(rx) < 0.01 && Math.abs(ry) < 0.01 && !t.on) {
-          if (t.el.style.transform) t.el.style.transform = "";
+          set(t.el, "transform", "");
           continue;
         }
-        t.el.style.transform = `perspective(1100px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
+        set(t.el, "transform", `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`);
         t.el.style.setProperty("--gx", `${(t.x * 100).toFixed(1)}%`);
         t.el.style.setProperty("--gy", `${(t.y * 100).toFixed(1)}%`);
       }
 
-      const mid = window.innerHeight / 2;
+      const mid = vh / 2;
       const kp = ease(8);
       for (const s of scrollers) {
-        const r = s.el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > window.innerHeight + 200) continue; // off screen: leave it
-        const current = Number.isNaN(s.y) ? 0 : s.y;
-        // Measure from the element's resting position (current translate removed), then ease toward the target.
-        const target = (r.top - current + r.height / 2 - mid) * -(Number(s.el.dataset.parallax) || 0);
+        const top = s.top - window.scrollY;
+        if (top + s.h < -200 || top > vh + 200) continue; // off screen: leave it
+        const target = (top + s.h / 2 - mid) * -(Number(s.el.dataset.parallax) || 0);
         s.y = Number.isNaN(s.y) ? target : s.y + (target - s.y) * kp;
-        s.el.style.translate = `0 ${s.y.toFixed(2)}px`;
+        set(s.el, "translate", `0 ${s.y.toFixed(1)}px`);
       }
     };
     frame = requestAnimationFrame(tick);

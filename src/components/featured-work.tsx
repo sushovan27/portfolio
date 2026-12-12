@@ -47,7 +47,7 @@ function DarkFeature({ p, first }: { p: Featured; first: boolean }) {
       id={p.slug}
       aria-label={p.name}
       style={colorVars(f)}
-      className={`relative overflow-hidden rounded-[28px] border border-rule bg-paper-2/92 backdrop-blur-md ${first ? "mt-10" : "mt-6"}`}
+      className={`relative overflow-hidden rounded-[28px] border border-rule bg-paper-2/[0.96] ${first ? "mt-10" : "mt-6"}`}
       data-reveal
     >
       <div className="grid lg:grid-cols-12">
@@ -133,7 +133,7 @@ function LightFeature({ p, first }: { p: Featured; first: boolean }) {
       id={p.slug}
       aria-label={p.name}
       style={colorVars(f)}
-      className={`grid gap-10 rounded-[28px] border border-rule bg-[color-mix(in_srgb,var(--feat-soft)_94%,transparent)] p-7 backdrop-blur-md sm:p-10 lg:grid-cols-12 lg:p-12 ${first ? "mt-10" : "mt-6"}`}
+      className={`grid gap-10 rounded-[28px] border border-rule bg-[color-mix(in_srgb,var(--feat-soft)_96%,transparent)] p-7 sm:p-10 lg:grid-cols-12 lg:p-12 ${first ? "mt-10" : "mt-6"}`}
       data-reveal
     >
       <div className="lg:col-span-6">

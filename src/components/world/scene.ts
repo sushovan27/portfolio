@@ -412,7 +412,8 @@ function signalRoom(camera: PerspectiveCamera) {
 export function mountWorld(host: HTMLElement, label: HTMLElement): (() => void) | null {
   let renderer: WebGLRenderer;
   try {
-    renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    // Antialiasing is invisible on high-density screens and costly there, so only low-density ones get it.
+    renderer = new WebGLRenderer({ antialias: window.devicePixelRatio < 1.5, powerPreference: "high-performance" });
   } catch {
     return null;
   }
@@ -455,6 +456,7 @@ export function mountWorld(host: HTMLElement, label: HTMLElement): (() => void) 
   rooms.forEach((r) => scene.add(r.group));
 
   // Room placement: objects sit to the right of the reading column on wide screens, centred on phones.
+  let maxRatio = 1.5; // lowered by the frame-time check in tick()
   const poses: { pos: Vector3; look: Vector3 }[] = [];
   const layout = () => {
     const wide = !narrow();
@@ -468,7 +470,7 @@ export function mountWorld(host: HTMLElement, label: HTMLElement): (() => void) 
         look: new Vector3(wide ? ox * 0.34 : 0, 0, z),
       });
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, wide ? 1.5 : 1.25));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, wide ? 1.5 : 1.25, maxRatio));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
@@ -526,12 +528,25 @@ export function mountWorld(host: HTMLElement, label: HTMLElement): (() => void) 
   let last = performance.now();
   let clock = 0;
   let smoothScroll = window.scrollY;
+  let labelWidth = 0;
+  // Adaptive resolution: if frames run slow for a second, render fewer pixels (never below 1x).
+  let slowTime = 0;
+  let sampleTime = 0;
 
   const tick = (now: number) => {
     frameId = requestAnimationFrame(tick);
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     if (!reduced) clock += dt;
+    sampleTime += dt;
+    if (dt > 0.022) slowTime += dt;
+    if (sampleTime > 1) {
+      if (slowTime / sampleTime > 0.25 && maxRatio > 1) {
+        maxRatio = Math.max(1, maxRatio - 0.25);
+        layout();
+      }
+      slowTime = sampleTime = 0;
+    }
 
     // Scroll is eased first, so wheel steps (often 100px jumps) become one continuous glide along the path.
     smoothScroll = reduced ? window.scrollY : smoothScroll + (window.scrollY - smoothScroll) * (1 - Math.exp(-dt * 4.5));
@@ -557,7 +572,11 @@ export function mountWorld(host: HTMLElement, label: HTMLElement): (() => void) 
     camera.position.copy(camPos);
     camera.lookAt(camLook);
 
-    rooms.forEach((r) => r.update(clock));
+    // Only the room in view and its neighbours draw; fog hides the rest anyway.
+    rooms.forEach((r, j) => {
+      r.group.visible = Math.abs(j - (i + e)) < 1.6;
+      if (r.group.visible) r.update(clock);
+    });
 
     // Rings on featured nodes always face the camera.
     for (const ring of hero.rings) {
@@ -578,6 +597,7 @@ export function mountWorld(host: HTMLElement, label: HTMLElement): (() => void) 
         const p = hovered.userData.project as Project;
         nameEl.textContent = p.name;
         kindEl.textContent = p.kind;
+        labelWidth = label.offsetWidth; // measured once per new label, not every frame
       }
       label.dataset.show = hovered ? "true" : "false";
     }
@@ -589,7 +609,7 @@ export function mountWorld(host: HTMLElement, label: HTMLElement): (() => void) 
       hovered.getWorldPosition(projected).project(camera);
       const px = ((projected.x + 1) / 2) * window.innerWidth;
       const py = ((1 - projected.y) / 2) * window.innerHeight;
-      const lw = label.offsetWidth;
+      const lw = labelWidth;
       const lx = px + 16 + lw > window.innerWidth - 8 ? px - 16 - lw : px + 16;
       label.style.transform = `translate3d(${lx}px, ${py - 16}px, 0)`;
     }

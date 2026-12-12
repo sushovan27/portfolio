@@ -62,7 +62,7 @@ The scene module (`src/components/world/scene.ts`) repeats these values as hex c
 - Camera: the scroll position is eased first (wheel steps become one glide), then the camera flies in a gentle arc across almost the whole section (smootherstep from 8% to 96%), so it never lurches. Section anchors
   are re-measured whenever the page height changes. A mouse leans the camera slightly.
 - Area colours: hackathon honey, security accent, systems spruce, web ink-2, writing muted.
-- Cost: pixel ratio capped at 1.5 (1.25 on phones), fewer dust particles on phones, panel blur kept to `backdrop-blur-md` because it re-blurs the moving scene every frame, no shadows, no post-processing.
+- Cost: pixel ratio capped at 1.5 (1.25 on phones), fewer dust particles on phones, no backdrop blur on panels (it re-blurs the moving scene every frame), only nearby rooms draw, no antialiasing on high-density screens, and resolution drops automatically when frames run slow, no shadows, no post-processing.
 
 ## Layout
 
@@ -85,6 +85,8 @@ The scene module (`src/components/world/scene.ts`) repeats these values as hex c
 - Hero lines rise in on load, the world fades in, and sections fade up once (`Reveal`).
 - Navbar morphs and its marker slides with an expo-out curve (`cubic-bezier(0.16, 1, 0.3, 1)`).
 - DOM depth (`parallax.tsx`, attributes only): `data-tilt` cards tilt toward the mouse with a soft light that follows the pointer, and their `data-depth` layers lift off the surface (`--depth` in px); `data-float` hero lines drift with the mouse at different depths; `data-parallax` case-study screenshots drift against the scroll at different speeds. It uses the `translate` property, so it never fights the transform-based entry animations. Don't put `data-tilt` on blurred panels: `backdrop-filter` flattens the 3D layers.
+- Mouse-wheel scrolling glides with inertia (Lenis, `smooth-scroll.tsx`), like touch scrolling on a phone; touch keeps native scrolling. In-page links glide too and land 80px down.
+- Performance rules learned the hard way: never animate `width`/layout properties per frame (the nav marker slides by transform only), keep reveal transitions short (0.6s) because dozens overlap while scrolling, no backdrop blur over the moving scene, and never read layout (getBoundingClientRect, offsetWidth) inside an animation frame.
 - Under `prefers-reduced-motion`: no idle motion and no lean, tilt, float or parallax; the camera cuts between rooms instead of flying.
 
 ## Content
