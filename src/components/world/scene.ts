@@ -468,7 +468,7 @@ export function mountWorld(host: HTMLElement, label: HTMLElement): (() => void) 
         look: new Vector3(wide ? ox * 0.34 : 0, 0, z),
       });
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, wide ? 2 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, wide ? 1.5 : 1.25));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
@@ -525,6 +525,7 @@ export function mountWorld(host: HTMLElement, label: HTMLElement): (() => void) 
   let frameId = 0;
   let last = performance.now();
   let clock = 0;
+  let smoothScroll = window.scrollY;
 
   const tick = (now: number) => {
     frameId = requestAnimationFrame(tick);
@@ -532,24 +533,25 @@ export function mountWorld(host: HTMLElement, label: HTMLElement): (() => void) 
     last = now;
     if (!reduced) clock += dt;
 
-    // Where along the flight are we? Hold in each room, fly during the last 45% before the next section.
-    const s = window.scrollY;
+    // Scroll is eased first, so wheel steps (often 100px jumps) become one continuous glide along the path.
+    smoothScroll = reduced ? window.scrollY : smoothScroll + (window.scrollY - smoothScroll) * (1 - Math.exp(-dt * 4.5));
+    const s = smoothScroll;
     let i = 0;
     while (i < anchors.length - 1 && s >= anchors[i + 1]) i++;
     const span = i < anchors.length - 1 ? anchors[i + 1] - anchors[i] : 1;
     const t = i < anchors.length - 1 ? MathUtils.clamp((s - anchors[i]) / span, 0, 1) : 0;
-    const e = reduced ? (t < 0.5 ? 0 : 1) : MathUtils.smoothstep(t, 0.55, 1);
+    const e = reduced ? (t < 0.5 ? 0 : 1) : MathUtils.smootherstep(t, 0.08, 0.96);
     const a = poses[i];
     const b = poses[Math.min(i + 1, poses.length - 1)];
     targetPos.lerpVectors(a.pos, b.pos, e);
     targetLook.lerpVectors(a.look, b.look, e);
     // An arc instead of a straight dolly: rise and swing out between rooms.
-    targetPos.y += Math.sin(Math.PI * e) * 1.6;
-    targetPos.x -= Math.sin(Math.PI * e) * 1.4;
+    targetPos.y += Math.sin(Math.PI * e) * 1.1;
+    targetPos.x -= Math.sin(Math.PI * e) * 0.9;
     targetPos.x += lean.x * 0.55;
     targetPos.y += lean.y * 0.35;
 
-    const k = reduced ? 1 : 1 - Math.exp(-dt * 5);
+    const k = reduced ? 1 : 1 - Math.exp(-dt * 6);
     camPos.lerp(targetPos, k);
     camLook.lerp(targetLook, k);
     camera.position.copy(camPos);

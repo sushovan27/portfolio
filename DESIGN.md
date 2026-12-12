@@ -23,7 +23,7 @@ Colours are RGB channels in CSS variables, so Tailwind opacity modifiers work (`
 | ink-2 | `#C9C6BC` | body copy |
 | muted | `#8F8C82` | labels and meta (6.3:1 on ground) |
 | rule | `#2E2D29` | hairlines, panel borders |
-| accent | `#FF6A3D` | the one site accent: full stops, focus, the contact signal |
+| accent | `#FF6A3D` | the one site accent: the headline full stop, focus, the contact signal |
 | honey / spruce | `#E3A04A` / `#4FB3A8` | project colours (Nectara, SentiDose) and scene lights |
 
 The scene module (`src/components/world/scene.ts`) repeats these values as hex constants; change both together.
@@ -59,10 +59,10 @@ The scene module (`src/components/world/scene.ts`) repeats these values as hex c
 | About | A stack of plates turning against each other, from the screen people touch down to the system underneath. |
 | Contact | A pulsing accent signal sending out rings. |
 
-- Camera: holds in each room, then flies in an arc during the last stretch before the next section. Section anchors
+- Camera: the scroll position is eased first (wheel steps become one glide), then the camera flies in a gentle arc across almost the whole section (smootherstep from 8% to 96%), so it never lurches. Section anchors
   are re-measured whenever the page height changes. A mouse leans the camera slightly.
 - Area colours: hackathon honey, security accent, systems spruce, web ink-2, writing muted.
-- Cost: pixel ratio capped at 2 (1.5 on phones), fewer dust particles on phones, no shadows, no post-processing.
+- Cost: pixel ratio capped at 1.5 (1.25 on phones), fewer dust particles on phones, panel blur kept to `backdrop-blur-md` because it re-blurs the moving scene every frame, no shadows, no post-processing.
 
 ## Layout
 
@@ -84,7 +84,8 @@ The scene module (`src/components/world/scene.ts`) repeats these values as hex c
 
 - Hero lines rise in on load, the world fades in, and sections fade up once (`Reveal`).
 - Navbar morphs and its marker slides with an expo-out curve (`cubic-bezier(0.16, 1, 0.3, 1)`).
-- Under `prefers-reduced-motion`: no idle motion and no lean; the camera cuts between rooms instead of flying.
+- DOM depth (`parallax.tsx`, attributes only): `data-tilt` cards tilt toward the mouse with a soft light that follows the pointer, and their `data-depth` layers lift off the surface (`--depth` in px); `data-float` hero lines drift with the mouse at different depths; `data-parallax` case-study screenshots drift against the scroll at different speeds. It uses the `translate` property, so it never fights the transform-based entry animations. Don't put `data-tilt` on blurred panels: `backdrop-filter` flattens the 3D layers.
+- Under `prefers-reduced-motion`: no idle motion and no lean, tilt, float or parallax; the camera cuts between rooms instead of flying.
 
 ## Content
 

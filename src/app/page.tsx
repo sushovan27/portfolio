@@ -7,6 +7,7 @@ import { Now } from "@/components/now";
 import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Reveal } from "@/components/reveal";
+import { Parallax } from "@/components/parallax";
 import { World } from "@/components/world/world";
 
 export default function HomePage() {
@@ -24,6 +25,7 @@ export default function HomePage() {
       </main>
       <Contact />
       <Reveal />
+      <Parallax />
     </>
   );
 }

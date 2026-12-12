@@ -85,7 +85,7 @@ export function ProjectIndex() {
                   ) : null}
                 </span>
                 <span className="hidden text-[14px] text-ink-2 md:col-span-3 md:block">{p.kind}</span>
-                <span className="hidden truncate font-mono text-[11px] text-muted md:col-span-3 md:block">
+                <span className="hidden truncate font-mono text-[12px] text-muted md:col-span-3 md:block">
                   {p.stack.slice(0, 3).join(" / ") || "Writing"}
                 </span>
                 <span className="flex justify-end md:col-span-1">

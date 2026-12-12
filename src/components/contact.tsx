@@ -61,8 +61,7 @@ export function Contact() {
       <div className="shell py-24 sm:py-32">
         <div className="panel grid gap-16 lg:grid-cols-12 lg:p-14">
         <div className="lg:col-span-7" data-reveal>
-          <p className="eyebrow text-ink/55">Contact</p>
-          <h2 id="contact-title" className="mt-6 font-display font-medium text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] tracking-tightest">
+          <h2 id="contact-title" className="font-display font-medium text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] tracking-tightest">
             Have something
             <br />
             <em className="text-ink/70">worth building?</em>
@@ -74,7 +73,7 @@ export function Contact() {
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${profile.email}`}
-              className="group inline-flex items-center gap-2 font-display font-medium text-[clamp(1.35rem,2.6vw,2rem)] tracking-tight"
+              className="group inline-flex items-center gap-2 font-display font-medium text-[clamp(1.05rem,4.4vw,2rem)] tracking-tight [overflow-wrap:anywhere]"
             >
               <span className="link break-all">{profile.email}</span>
               <ArrowUpRight className="h-5 w-5 shrink-0 text-ink/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
@@ -141,7 +140,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={sending}
-              className="rounded-full bg-ink px-6 py-3 font-display text-[14px] font-medium text-ink transition-colors hover:bg-accent disabled:opacity-60"
+              className="rounded-full bg-ink px-6 py-3 font-display text-[14px] font-medium text-paper transition-colors hover:bg-accent disabled:opacity-60"
             >
               {sending ? "Sending…" : "Send message"}
             </button>
@@ -159,8 +158,8 @@ export function Contact() {
         <div className="shell flex flex-col gap-3 py-8 text-[12.5px] text-ink/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Sushovan Halder</p>
           <p>Set in Satoshi, Inter and Geist Mono. Built with Next.js.</p>
-          <a href="#top" className="link self-start text-ink/70 sm:self-auto">
-            Back to top
+          <a href="#top" className="inline-flex min-h-8 items-center self-start text-ink/70 sm:self-auto">
+            <span className="link">Back to top</span>
           </a>
         </div>
       </footer>

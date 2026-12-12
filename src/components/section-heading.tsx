@@ -3,7 +3,7 @@ type Props = { title: string; note?: string; id?: string; dark?: boolean };
 export function SectionHeading({ title, note, id, dark }: Props) {
   return (
     <div
-      className={`flex items-end justify-between gap-6 border-t pt-5 ${dark ? "border-paper/25" : "border-ink"}`}
+      className={`flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t pt-5 ${dark ? "border-paper/25" : "border-ink"}`}
       data-reveal
     >
       <h2 id={id} className="font-display font-medium text-[clamp(2.25rem,5vw,3.75rem)] leading-none tracking-tight">

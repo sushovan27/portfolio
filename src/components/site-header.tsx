@@ -119,7 +119,7 @@ export function SiteHeader() {
                 : "mt-0 h-16 max-w-full rounded-none border-transparent bg-transparent px-0"
             }`}
           >
-            <a href="#top" className="group flex items-baseline gap-2" aria-label="Sushovan Halder, back to top">
+            <a href="#top" className="group flex items-baseline gap-2 py-1.5" aria-label="Sushovan Halder, back to top">
               <span
                 className={`font-display font-medium leading-none tracking-tight transition-[font-size] duration-500 ${
                   compact ? "text-[19px]" : "text-[22px]"
@@ -127,7 +127,6 @@ export function SiteHeader() {
               >
                 Sushovan Halder
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />
             </a>
 
             <nav aria-label="Sections" className="flex items-center gap-2 sm:gap-4">

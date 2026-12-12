@@ -47,7 +47,7 @@ function DarkFeature({ p, first }: { p: Featured; first: boolean }) {
       id={p.slug}
       aria-label={p.name}
       style={colorVars(f)}
-      className={`relative overflow-hidden rounded-[28px] border border-rule bg-paper-2/85 backdrop-blur-xl ${first ? "mt-10" : "mt-6"}`}
+      className={`relative overflow-hidden rounded-[28px] border border-rule bg-paper-2/92 backdrop-blur-md ${first ? "mt-10" : "mt-6"}`}
       data-reveal
     >
       <div className="grid lg:grid-cols-12">
@@ -59,7 +59,6 @@ function DarkFeature({ p, first }: { p: Featured; first: boolean }) {
 
           <h3 className="mt-6 font-display font-medium text-[clamp(3.25rem,7vw,5.5rem)] leading-[0.9] tracking-tightest">
             {p.name}
-            <span className="text-[var(--feat)]">.</span>
           </h3>
           {p.tagline ? <p className="mt-3 font-display font-medium text-[22px] italic leading-snug text-ink/75">{p.tagline}</p> : null}
 
@@ -86,7 +85,7 @@ function DarkFeature({ p, first }: { p: Featured; first: boolean }) {
             <ProjectLinks project={p} />
           </div>
 
-          <p className="mt-8 font-mono text-[11px] leading-relaxed text-ink/45">{p.stack.join("  /  ")}</p>
+          <p className="mt-8 font-mono text-[12px] leading-relaxed text-muted">{p.stack.join("  /  ")}</p>
         </div>
 
         {main ? (
@@ -96,7 +95,7 @@ function DarkFeature({ p, first }: { p: Featured; first: boolean }) {
               style={{ background: "radial-gradient(80% 70% at 70% 30%, color-mix(in srgb, var(--feat) 22%, transparent), transparent 70%)" }}
               aria-hidden
             />
-            <figure className="absolute left-6 right-[-12%] top-8 sm:left-10 lg:left-8 lg:top-14">
+            <figure data-parallax="0.05" className="absolute left-6 right-[-12%] top-8 sm:left-10 lg:left-8 lg:top-14">
               <Image
                 src={main.src}
                 alt={main.alt}
@@ -107,7 +106,7 @@ function DarkFeature({ p, first }: { p: Featured; first: boolean }) {
               />
             </figure>
             {inset ? (
-              <figure className="absolute bottom-6 left-4 w-[38%] max-w-[230px] sm:left-8 lg:bottom-12 lg:left-[-6%]">
+              <figure data-parallax="0.16" className="absolute bottom-6 left-4 w-[38%] max-w-[230px] sm:left-8 lg:bottom-12 lg:left-[-6%]">
                 <Image
                   src={inset.src}
                   alt={inset.alt}
@@ -134,7 +133,7 @@ function LightFeature({ p, first }: { p: Featured; first: boolean }) {
       id={p.slug}
       aria-label={p.name}
       style={colorVars(f)}
-      className={`grid gap-10 rounded-[28px] border border-rule bg-[color-mix(in_srgb,var(--feat-soft)_88%,transparent)] p-7 backdrop-blur-xl sm:p-10 lg:grid-cols-12 lg:p-12 ${first ? "mt-10" : "mt-6"}`}
+      className={`grid gap-10 rounded-[28px] border border-rule bg-[color-mix(in_srgb,var(--feat-soft)_94%,transparent)] p-7 backdrop-blur-md sm:p-10 lg:grid-cols-12 lg:p-12 ${first ? "mt-10" : "mt-6"}`}
       data-reveal
     >
       <div className="lg:col-span-6">
@@ -144,7 +143,6 @@ function LightFeature({ p, first }: { p: Featured; first: boolean }) {
         </div>
         <h3 className="mt-6 font-display font-medium text-[clamp(2.75rem,5.5vw,4.25rem)] leading-[0.92] tracking-tightest">
           {p.name}
-          <span className="text-[var(--feat)]">.</span>
         </h3>
         {p.tagline ? <p className="mt-3 font-display font-medium text-[21px] italic leading-snug text-ink-2">{p.tagline}</p> : null}
         <p className="mt-6 max-w-[48ch] text-[15px] leading-relaxed text-ink-2">{p.summary}</p>
@@ -152,7 +150,7 @@ function LightFeature({ p, first }: { p: Featured; first: boolean }) {
         <div className="mt-8">
           <ProjectLinks project={p} />
         </div>
-        <p className="mt-8 font-mono text-[11px] leading-relaxed text-muted">{p.stack.join("  /  ")}</p>
+        <p className="mt-8 font-mono text-[12px] leading-relaxed text-muted">{p.stack.join("  /  ")}</p>
       </div>
 
       {hasAside ? (

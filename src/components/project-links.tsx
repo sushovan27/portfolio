@@ -7,7 +7,7 @@ export function ProjectLinks({ project, tone = "light", size = "md" }: Props) {
   const base =
     size === "md"
       ? "group inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-[14px] font-medium transition-colors"
-      : "group inline-flex items-center gap-1 text-[13px]";
+      : "group inline-flex min-h-8 items-center gap-1 text-[13px]";
   const primary =
     size === "md"
       ? tone === "dark"
