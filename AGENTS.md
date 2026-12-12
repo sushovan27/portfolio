@@ -12,7 +12,7 @@ These instructions apply to coding agents working on Sushovan Halder's portfolio
 
 ## Identity and truthfulness
 
-- The owner is **Sushovan Halder**, a **CSE student at RKMGEC**.
+- The owner is **Sushovan Halder**, a **first-year B.Tech CSE student at MAKAUT** (Maulana Abul Kalam Azad University of Technology, own campus; never name an affiliated college).
 - Link the two GitHub accounts accurately: `https://github.com/sushovanbuilds` and `https://github.com/sushovan27`.
 - Do not mix the identities of the two accounts or silently assume all repositories belong in one portfolio list.
 - Never invent employment, degree completion, GPA, awards, certifications, clients, project usage, production readiness, metrics, or dates.

@@ -1,59 +1,55 @@
 import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+
+const description =
+  "Sushovan Halder is a first-year B.Tech CSE student at MAKAUT who learns by building: web platforms, hackathon projects, Linux tooling and security experiments.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sushovanhalder.me"),
   alternates: { canonical: "/" },
-  title: "Sushovan Halder — Portfolio & Systems Lab",
-  description:
-    "Sushovan Halder is a Computer Science and Engineering student at RKMGEC building projects across web engineering, Linux systems, automation, and security.",
-  keywords: [
-    "Sushovan Halder",
-    "RKMGEC",
-    "Computer Science",
-    "Web Engineering",
-    "Linux Systems",
-    "Security",
-    "Automation",
-  ],
+  title: "Sushovan Halder · Student builder",
+  description,
+  keywords: ["Sushovan Halder", "MAKAUT", "Computer Science", "Nectara", "Portfolio", "Web development", "Linux"],
   authors: [{ name: "Sushovan Halder" }],
   openGraph: {
     url: "https://sushovanhalder.me",
-    title: "Sushovan Halder — Portfolio & Systems Lab",
-    description:
-      "CSE student at RKMGEC exploring web engineering, Linux systems, automation, and security.",
+    title: "Sushovan Halder · Student builder",
+    description,
     type: "website",
   },
+  twitter: { card: "summary", title: "Sushovan Halder · Student builder", description },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F3F2EF",
+  themeColor: "#F5F4EF",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${serif.variable} ${sans.variable} ${mono.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Space+Grotesk:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
+        {/* Marks JS as available before paint, so scroll reveals never flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="bg-surface text-text-primary antialiased selection:bg-accent-amber selection:text-white" suppressHydrationWarning>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

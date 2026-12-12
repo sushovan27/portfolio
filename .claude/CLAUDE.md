@@ -2,7 +2,7 @@
 
 Read `/AGENTS.md` and the portfolio docs before implementation.
 
-Project owner: **Sushovan Halder**, CSE student at RKMGEC.
+Project owner: **Sushovan Halder**, first-year B.Tech CSE student at MAKAUT.
 
 Source of truth:
 - Biography and identity: `ABOUT_ME.md`

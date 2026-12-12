@@ -1,46 +1,30 @@
 {
   "name": "Sushovan Halder",
   "headline": "I build, break down, and improve ideas through code.",
-  "shortBio": "Computer Science and Engineering student at RKMGEC, learning by building projects across web development, developer tooling, Linux, automation, and security-minded engineering.",
+  "shortBio": "First-year B.Tech Computer Science and Engineering student at MAKAUT, learning by building: web platforms, developer tools, Linux, automation and security-minded engineering.",
   "education": {
-    "institution": "RKMGEC",
-    "program": "Computer Science and Engineering",
-    "status": "Student",
-    "expectedGraduation": null,
-    "startYear": null
+    "degree": "B.Tech, Computer Science and Engineering",
+    "institution": "Maulana Abul Kalam Azad University of Technology",
+    "institutionShort": "MAKAUT",
+    "location": "West Bengal, India",
+    "status": "First year"
   },
   "githubProfiles": [
     {
-      "label": "GitHub · sushovanbuilds",
+      "handle": "sushovanbuilds",
+      "role": "Builds and hackathon projects",
       "url": "https://github.com/sushovanbuilds"
     },
     {
-      "label": "GitHub · sushovan27",
+      "handle": "sushovan27",
+      "role": "Labs and experiments",
       "url": "https://github.com/sushovan27"
     }
   ],
-  "email": {
-    "value": "sushovanhalderofficial@gmail.com",
-    "verifiedByOwner": true
-  },
-  "socials": [
-    {
-      "label": "X",
-      "url": "https://x.com/sushovanhalder",
-      "includeByDefault": false
-    },
-    {
-      "label": "Instagram",
-      "url": "https://instagram.com/thalassophile_sushovan",
-      "includeByDefault": false
-    }
-  ],
-  "availability": {
-    "text": null,
-    "verified": false
-  },
+  "email": "sushovanhalderofficial@gmail.com",
+  "openTo": "Internships, research projects and open-source collaboration.",
   "contentNotes": [
-    "Confirm preferred expansion of RKMGEC before publication.",
-    "Do not invent graduation dates, student year, or achievements."
+    "Studies at MAKAUT's own campus. Do not name an affiliated college anywhere.",
+    "Do not invent graduation dates, grades or achievements."
   ]
 }

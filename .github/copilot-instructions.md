@@ -2,7 +2,7 @@
 
 Follow `AGENTS.md` and `DESIGN.md`.
 
-Owner: Sushovan Halder, CSE student at RKMGEC.
+Owner: Sushovan Halder, first-year B.Tech CSE student at MAKAUT.
 
 Keep the portfolio aligned with the Kinetic Cyber-Editorial visual system: warm off-white canvas, near-black text, restrained amber accent, oversized display typography, cybernetic centerpiece, useful HUD annotations, and project-focused storytelling.
 

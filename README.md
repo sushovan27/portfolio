@@ -1,6 +1,6 @@
 # Sushovan Halder — Portfolio
 
-Personal portfolio and systems lab for Sushovan Halder, a CSE student at RKMGEC. The site presents selected projects, technical capabilities, current explorations, and a direct contact form.
+Personal portfolio and systems lab for Sushovan Halder, a first-year B.Tech CSE student at MAKAUT. The site presents selected projects, technical capabilities, current explorations, and a direct contact form.
 
 ## Stack
 

@@ -1,6 +1,6 @@
 # Portfolio Context
 
-Owner: **Sushovan Halder**, CSE student at RKMGEC.
+Owner: **Sushovan Halder**, first-year B.Tech CSE student at MAKAUT.
 
 GitHub profiles:
 - https://github.com/sushovanbuilds

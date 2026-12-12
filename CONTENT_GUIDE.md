@@ -3,7 +3,7 @@
 ## Profile facts confirmed for this handoff
 
 - Name: Sushovan Halder.
-- Education: CSE student at RKMGEC.
+- Education: first-year B.Tech CSE student at MAKAUT.
 - GitHub profile 1: `sushovanbuilds`.
 - GitHub profile 2: `sushovan27`.
 - Public profile README for `sushovanbuilds` describes current learning around core systems programming, networking internals, secure software development, C/Python fundamentals, Linux tooling, and security/CTF learning.
@@ -15,7 +15,7 @@ The GitHub repository list showed these public repositories. Their names alone d
 
 From `sushovanbuilds`:
 - `GTA-V-Information-Bot`
-- `HiveTrace`
+- `Nectara` (replaces the retired HiveTrace project, which must not appear)
 - `CLI-Calculator-with-expression-parsing`
 - `Personal-Assistant`
 - `Simple-Adventure-Game`

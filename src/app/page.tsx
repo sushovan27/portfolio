@@ -1,28 +1,27 @@
-import { SiteHeader } from "../components/layout/site-header";
-import { HeroSection } from "../components/hero/hero-section";
-import { ProjectShowcase } from "../components/projects/project-showcase";
-import { CapabilityMap } from "../components/toolkit/capability-map";
-import { AboutSection } from "../components/about/about-section";
-import { ContactSection } from "../components/contact/contact-section";
-import { CyberTerminal } from "../components/ui/cyber-terminal";
-import { PortfolioInteractionProvider } from "../components/portfolio/interaction-context";
-import { CommandPalette } from "../components/portfolio/command-palette";
+import { SiteHeader } from "@/components/site-header";
+import { Hero } from "@/components/hero";
+import { FeaturedWork } from "@/components/featured-work";
+import { MoreWork } from "@/components/more-work";
+import { ProjectIndex } from "@/components/project-index";
+import { Now } from "@/components/now";
+import { About } from "@/components/about";
+import { Contact } from "@/components/contact";
+import { Reveal } from "@/components/reveal";
 
 export default function HomePage() {
   return (
-    <PortfolioInteractionProvider>
-      <div className="min-h-screen bg-surface flex flex-col selection:bg-accent-amber selection:text-white">
-        <SiteHeader />
-        <main className="min-w-0 flex-1 flex flex-col">
-          <HeroSection />
-          <ProjectShowcase />
-          <CapabilityMap />
-          <AboutSection />
-        </main>
-        <ContactSection />
-        <CyberTerminal />
-        <CommandPalette />
-      </div>
-    </PortfolioInteractionProvider>
+    <>
+      <SiteHeader />
+      <main id="main">
+        <Hero />
+        <FeaturedWork />
+        <MoreWork />
+        <ProjectIndex />
+        <Now />
+        <About />
+      </main>
+      <Contact />
+      <Reveal />
+    </>
   );
 }

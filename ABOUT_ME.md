@@ -2,7 +2,7 @@
 
 ## Short positioning
 
-I'm Sushovan Halder, a Computer Science and Engineering (CSE) student at RKMGEC. I enjoy learning by building: creating web experiences, exploring developer tools, experimenting with systems and AI workflows, and turning ideas into working prototypes.
+I'm Sushovan Halder, a first-year B.Tech Computer Science and Engineering (CSE) student at MAKAUT. I enjoy learning by building: creating web experiences, exploring developer tools, experimenting with systems and AI workflows, and turning ideas into working prototypes.
 
 I’m interested in the engineering behind software as much as the interface people use. My current direction brings together web development, Linux and systems exploration, automation, and security-minded problem solving.
 
@@ -16,11 +16,11 @@ Alternative hero statement:
 
 ## Short hero description
 
-Computer Science and Engineering student at RKMGEC, learning by building projects across web development, developer tooling, Linux, automation, and security-minded engineering.
+First-year B.Tech Computer Science and Engineering student at MAKAUT, learning by building projects across web development, developer tooling, Linux, automation, and security-minded engineering.
 
 ## Longer biography
 
-I’m Sushovan Halder, a CSE student at RKMGEC who learns best by experimenting with real projects. I enjoy moving between the visible side of software—interfaces, websites, and user experiences—and the underlying systems that make them work.
+I’m Sushovan Halder, a first-year B.Tech CSE student at MAKAUT who learns best by experimenting with real projects. I enjoy moving between the visible side of software—interfaces, websites, and user experiences—and the underlying systems that make them work.
 
 My interests include web engineering, programming fundamentals, Linux environments, command-line tools, automation, and exploring how AI tools can support development. I use side projects to test ideas, understand trade-offs, and build practical skills one iteration at a time.
 
@@ -36,13 +36,12 @@ This portfolio is a living record of that process: things I’ve built, experime
 
 ## Education
 
-- **Institution:** RKMGEC
-- **Program:** Computer Science and Engineering (CSE)
-- **Status:** Student
+- **University:** Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal. Studies at MAKAUT's own campus, not an affiliated college.
+- **Program:** B.Tech, Computer Science and Engineering (CSE)
+- **Year:** First year
 - **Expected graduation:** Not provided — do not invent.
-- **Start year / semester:** Not provided — do not invent.
 
-Use “CSE student at RKMGEC” as the default public-facing description. Confirm the institution's preferred full name and the user's exact year/semester before expanding it.
+Use "first-year B.Tech CSE student at MAKAUT" as the default public-facing description.
 
 ## Current interests
 
