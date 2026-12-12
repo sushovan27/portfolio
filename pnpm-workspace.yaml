@@ -1,0 +1,4 @@
+# Packages allowed (true) or denied (false) to run install scripts. pnpm fails CI installs on undecided ones.
+# esbuild only arrives through tailwind -> postcss-load-config -> tsx, for TypeScript configs this project does not use.
+allowBuilds:
+  esbuild: false
